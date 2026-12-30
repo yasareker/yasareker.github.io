@@ -443,7 +443,7 @@ const T = {
     tagQuiz: "Quiz Modu",
     heroBadge: "KULLANIM KILAVUZU",
     heroTitle: "Chesse <span>Rehberi</span>",
-    heroDesc: "PGN ve ChessBase formatındaki satranç oyunlarını yükleyin, analiz edin, yorumlayın, motorla oynayın, açılışları ansiklopediden inceleyin, kitaplardaki diyagramları tarayın ve öğrencileriniz için çalışma sayfaları hazırlayın. Windows masaüstü uygulamasıdır.",
+    heroDesc: "PGN ve ChessBase formatındaki satranç oyunlarını yükleyin, analiz edin, yorumlayın, motorla oynayın, kendi veritabanınızda konum ve taktik arayın, açılışları ansiklopediden inceleyin, kitaplardaki diyagramları tarayın ve öğrencileriniz için çalışma sayfaları hazırlayın. Windows masaüstü uygulamasıdır.",
     nav: [
       { label: "Genel Bakış", href: "#overview", icon: "♟" },
       { label: "Arayüz", href: "#interface", icon: "🖥" },
@@ -451,6 +451,8 @@ const T = {
       { label: "PGN Kütüphanesi", href: "#library", icon: "📚" },
       { label: "Açılış Ansiklopedisi", href: "#encyclopedia", icon: "📖" },
       { label: "Tahta Kullanımı", href: "#board", icon: "♞" },
+      { label: "3D Tahta", href: "#board3d", icon: "🧊" },
+      { label: "Referans Tahta", href: "#refboard", icon: "🪟" },
       { label: "Navigasyon", href: "#navigation", icon: "🧭" },
       { label: "Yorumlar & Semboller", href: "#comments", icon: "💬" },
       { label: "FEN İşlemleri", href: "#fen", icon: "🔢" },
@@ -461,10 +463,12 @@ const T = {
       { label: "Quiz Modu", href: "#quiz", icon: "🔍" },
       { label: "Öğretmen Modu", href: "#teacher", icon: "👨‍🏫" },
       { label: "PGN Kaydetme", href: "#save", icon: "💾" },
+      { label: "GIF / MP4 Kaydetme", href: "#gif", icon: "🎞️" },
       { label: "Masaüstü Özellikleri", href: "#electron", icon: "🖥️" },
       { label: "Klavye Kısayolları", href: "#shortcuts", icon: "⌨️" },
-      { label: "Lichess Veritabanı", href: "#lichess", icon: "🌐" },
       { label: "Yerel Veritabanı", href: "#localdb", icon: "🗄️" },
+      { label: "Veritabanında Ara", href: "#dbsearch", icon: "🔎" },
+      { label: "Lichess Oyunları", href: "#lichess", icon: "🌐" },
       { label: "Açılış Kitapları", href: "#books", icon: "📖" },
       { label: "Sık Sorulan Sorular", href: "#faq", icon: "❓" },
       { label: "Teşekkürler", href: "#credits", icon: "🏆" },
@@ -476,6 +480,10 @@ const T = {
       <div class="section-title"><span class="section-num">01</span><h2>Genel Bakış</h2></div>
       <p>Chesse; PGN (Portable Game Notation) formatındaki satranç oyunlarını yükleyip analiz etmenizi, varyantları gezmenizi, motor analizleri yapmanızı ve yorumlarla zenginleştirilmiş oyunları kaydetmenizi sağlar. Windows masaüstü uygulaması olarak çalışır.</p>
       <div class="feature-grid">
+        <div class="feat-card" onclick="scrollToSection('board3d')"><div class="feat-icon">🧊</div><div class="feat-title">3D Tahta</div><div class="feat-desc">Oyunları üç boyutlu tahtada izleme</div></div>
+        <div class="feat-card" onclick="scrollToSection('dbsearch')"><div class="feat-icon">🔎</div><div class="feat-title">Veritabanında Ara</div><div class="feat-desc">Konum, materyal, taktik ve strateji araması</div></div>
+        <div class="feat-card" onclick="scrollToSection('gif')"><div class="feat-icon">🎞️</div><div class="feat-title">GIF / MP4 Kaydetme</div><div class="feat-desc">Oyunu oynayan görüntü olarak paylaşma</div></div>
+        <div class="feat-card" onclick="scrollToSection('refboard')"><div class="feat-icon">🪟</div><div class="feat-title">Referans Tahta</div><div class="feat-desc">İkinci bir oyunu ayrı pencerede açma</div></div>
         <div class="feat-card" onclick="scrollToSection('loading')"><div class="feat-icon">📂</div><div class="feat-title">PGN Yükleme</div><div class="feat-desc">Dosya veya yapıştırma — tek ve çok oyunlu</div></div>
         <div class="feat-card" onclick="scrollToSection('board')"><div class="feat-icon">♟</div><div class="feat-title">İnteraktif Tahta</div><div class="feat-desc">Tıklama veya sürükle-bırak ile hamle yapma</div></div>
         <div class="feat-card" onclick="scrollToSection('navigation')"><div class="feat-icon">🌳</div><div class="feat-title">Varyant Ağacı</div><div class="feat-desc">İç içe varyantları görüntüleme ve gezinme</div></div>
@@ -510,7 +518,7 @@ const T = {
       <ul>
         <li><strong>📚 Ana —</strong> PGN Kütüphanesi (açtığınız dosyalar).</li>
         <li><strong>🎮 Oyunlar —</strong> Açık dosyadaki tüm oyunların listesi.</li>
-        <li><strong>🌳 Ağaç —</strong> Açılış ağacı, Lichess usta oyunları ve açılış kitapları.</li>
+        <li><strong>🌳 Ağaç —</strong> Açılış ağacı, usta oyunları (yerel veritabanı veya Lichess) ve açılış kitapları.</li>
         <li><strong>📖 PGN —</strong> Mevcut oyunun notasyonu, yorumları ve varyantları.</li>
       </ul>
       <h3>Üst Çubuk</h3>
@@ -554,8 +562,9 @@ const T = {
           <tr><td>FEN</td><td>Pozisyonu kopyalar / yapıştırır</td></tr>
           <tr><td>Oyunu Yapıştır</td><td>Panodaki PGN metnini oyun olarak açar</td></tr>
           <tr><td>💾</td><td>Oyunu PGN olarak kaydeder</td></tr>
+          <tr><td>GIF</td><td>Oyunu GIF veya MP4 olarak kaydeder (<a href="#gif" style="color:var(--accent2)">ayrıntılar</a>)</td></tr>
           <tr><td>💾 (turuncu)</td><td>Dosyadan açılmış oyunu aynı PGN dosyasına kaydeder (yalnızca bu durumda görünür)</td></tr>
-          <tr><td>🎨</td><td>Görünüm Ayarları: tahta ve taş stili, notasyon fontu ve boyutu, Aa / ♞</td></tr>
+          <tr><td>🎨</td><td>Görünüm Ayarları: tahta ve taş stili, 3D tahta, notasyon fontu ve boyutu, Aa / ♞</td></tr>
           <tr><td>🎡</td><td>Quiz Modu</td></tr>
           <tr><td>🏁</td><td>Oyunu motorla analiz eder</td></tr>
           <tr><td>⏱️</td><td>Motorla saatli maç</td></tr>
@@ -570,7 +579,8 @@ const T = {
         <li><strong>Tema Seç</strong> ile 8 renk teması arasından seçim yapabilirsiniz: Koyu, Arduvaz, Bej, Haki, Açık, Nane, Buz, Parşömen.</li>
         <li>Pencerenin en üstündeki menü çubuğu (Dosya, Motor, Görünüm…) ve küçült / büyüt / kapat düğmeleri de seçilen temanın rengini alır.</li>
         <li>Sağ panel daralınca araç çubuğu önce küçülür, yine sığmazsa ikinci satıra geçer; hiçbir buton gizlenmez.</li>
-        <li><strong>🎨 Görünüm Ayarları</strong>'nda tahta ve taş stilini, notasyon fontunu ve boyutunu değiştirebilirsiniz. <strong>Aa / ♞</strong> düğmeleriyle notasyonda taşlar harfle (Nf3) ya da figürle (♘f3) gösterilir; bu tercih Öğretmen Modu'nda da geçerlidir.</li>
+        <li><strong>🎨 Görünüm Ayarları</strong>'nda tahta ve taş stilini, notasyon fontunu ve boyutunu değiştirebilirsiniz. <strong>Aa / ♞</strong> düğmeleriyle notasyonda taşlar harfle ya da figürle (♘f3) gösterilir. Harfler arayüz diline uyar: Türkçede <strong>Af3</strong>, İngilizcede <strong>Nf3</strong>. PGN dosyaları her zaman standart harflerle kaydedilir; bu tercih Öğretmen Modu'nda da geçerlidir.</li>
+        <li><strong>Odak Modu (<kbd>F11</kbd>):</strong> Program tam ekran olur ve motor paneli kapanır; notasyona daha çok yer kalır.</li>
       </ul>
     </div>
 
@@ -615,8 +625,17 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
         <li>Her PGN yüklediğinizde dosya otomatik olarak kütüphaneye eklenir.</li>
         <li>Dosyalar ChessBase tarzı bir <strong>simge ızgarasında</strong> görünür; simge dosya adından otomatik seçilir (açılış, taktik, oyun sonu, bulmaca…). ChessBase dosyalarında <strong>cbh</strong> etiketi vardır.</li>
         <li>Bir simgeye tıklayarak dosyayı hemen yükleyebilirsiniz. <strong>L / M / S / XS</strong> düğmeleri simge boyutunu değiştirir.</li>
-        <li>Kütüphane en fazla <strong>50</strong> dosya tutar; dolunca en eski kayıt çıkar. Simgedeki <strong>✕</strong> ile bir kaydı listeden kaldırabilirsiniz.</li>
+        <li><strong>📚 Kitaplık görünümü:</strong> boyut düğmelerinin yanındaki 📚 ile dosyalar ahşap raflarda kitap gibi dizilir.</li>
+        <li>Kütüphane en fazla <strong>100</strong> dosya tutar; dolunca en eski kayıt çıkar. Simgedeki <strong>✕</strong> ile bir kaydı listeden kaldırabilirsiniz.</li>
         <li><strong>Birleştirme:</strong> <strong>🔗</strong> butonuna basın, birleştirmek istediğiniz PGN'leri seçin ve <strong>Birleştir</strong>'e tıklayın; hepsi tek dosyada toplanır. Orijinal dosyalar değişmez.</li>
+      </ul>
+      <h3>Oyunları Kopyalama ve Taşıma</h3>
+      <ul>
+        <li><strong>Oyunlar sekmesinden:</strong> oyunları seçin, sağ tıklayıp kopyalayın; <strong>Ana</strong> sekmesinde hedef PGN'e sağ tıklayıp <strong>Buraya yapıştır</strong>'ı seçin. Oyunlar dosyanın sonuna eklenir.</li>
+        <li><strong>Ana sekmesinde:</strong> <kbd>Ctrl</kbd> / <kbd>Shift</kbd>+tık ile birden fazla dosya seçip <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> ile kopyalayın ya da bir simgeyi başka bir PGN'in üstüne sürükleyin.</li>
+        <li>Kaynak PGN veya .cbh olabilir; hedef PGN olmalıdır.</li>
+        <li><strong>＋</strong> düğmesi yeni ve boş bir PGN dosyası oluşturur.</li>
+        <li>Simgeye sağ tıklayınca çıkan <strong>Klasörde göster</strong>, dosyayı Windows klasöründe açar.</li>
       </ul>
       <div class="callout info"><span class="callout-icon">💡</span><span><strong>Not:</strong> Kütüphane kalıcıdır; program kapatılıp açıldığında da listede kalır. Listeden kaldırmak dosyayı bilgisayarınızdan silmez.</span></div>
     </div>
@@ -650,6 +669,40 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <ul>
         <li>Hamleye tıklayın ve <kbd>Space</kbd> tuşuna basın veya ⏯️ butonuna tıklayın.</li>
         <li>Oynatma hızı araç çubuğundaki <strong>Hız</strong> kaydırıcısından ayarlanır.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="board3d">
+      <div class="section-title"><span class="section-num">04b</span><h2>3D Tahta</h2></div>
+      <p>Tahta, 2D tahtanın bulunduğu yerde üç boyutlu olarak açılır. Hamle yapma ve notasyonda gezinme aynı şekilde çalışır.</p>
+      <ol class="steps">
+        <li>Araç çubuğundaki <strong>🎨 Görünüm Ayarları</strong>'nı açın ve <strong>🧊 3D Tahta</strong> satırındaki <strong>3D</strong> düğmesine basın.</li>
+        <li>Tahtanın sağ üstündeki <strong>⚙</strong> ile taş takımını, tahtayı, bakış açısını ve ışığı seçin.</li>
+        <li>Sağ üstteki <strong>2D</strong> düğmesi normal tahtaya döndürür.</li>
+      </ol>
+      <ul>
+        <li><strong>11 taş takımı</strong> (Kırmızı, Staunton, Turnuva, Ahşap, Klasik, Kahraman…) ve <strong>9 tahta</strong> (Maun, Ceviz, Abanoz, Yeşil, Mavi…) vardır.</li>
+        <li>Tahtayı çevirmek için sol alt köşedeki yuvarlak düğmeye tıklayın.</li>
+        <li>Oklar 3D tahtada da görünür; mat olunca şah devrilir.</li>
+      </ul>
+      <div class="callout info"><span class="callout-icon">💡</span><span>3D tahta başlangıçta kapalıdır. Eski bilgisayarlarda yavaşlık olursa 2D tahtayı kullanın.</span></div>
+    </div>
+
+    <div class="section" id="refboard">
+      <div class="section-title"><span class="section-num">04c</span><h2>Referans Tahta</h2></div>
+      <p>Ana tahtadaki çalışmanızı bozmadan başka bir oyunu ayrı bir pencerede açar. Bu pencere yalnızca okuma içindir.</p>
+      <h3>Nasıl Açılır?</h3>
+      <ul>
+        <li><strong>Oyunlar</strong> sekmesinde oyuna sağ tıklayıp <strong>Yeni Tahtada Aç</strong>'ı seçin; liste solda gelir, tıkladığınız oyun açılır.</li>
+        <li><strong>Ana</strong> sekmesinde bir dosyaya sağ tıklayın; dosyadaki bütün oyunlar referans tahtada listelenir.</li>
+        <li><strong>Ağaç</strong> sekmesindeki DB oyunlarında ve arama sonuçlarında sağ tık → <strong>Referans tahtada aç</strong>.</li>
+      </ul>
+      <h3>Özellikleri</h3>
+      <ul>
+        <li>Kendi motoru vardır; ana tahtadan bağımsız analiz yapar.</li>
+        <li>Soldaki oyun listesi <strong>«</strong> ile gizlenir.</li>
+        <li><strong>Oyunu Kopyala</strong> ile oyunu alıp başka bir PGN'e yapıştırabilirsiniz.</li>
+        <li>Notasyonda alıntı yapılan bir oyun aynı dosyada varsa bağlantı olarak görünür; tıklayınca referans tahtada açılır.</li>
       </ul>
     </div>
 
@@ -740,6 +793,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
         <li>Araç çubuğundaki <strong>⚙️</strong> butonuna tıklayın — analiz paneli <strong>Motor: Pasif</strong> durumundan aktife geçer; tekrar tıklayınca durur.</li>
         <li>Panelde değerlendirme çubuğu, en iyi hamle ve birden fazla aday varyant gösterilir.</li>
         <li><strong>En iyi hamle</strong> satırına tıklayınca o hamle tahtada oynanır.</li>
+        <li>Skor her zaman <strong>beyazın</strong> açısından gösterilir: <strong>+</strong> beyaz iyi, <strong>−</strong> siyah iyi.</li>
         <li>Arama derinliği paneldeki <strong>Derinlik</strong> kutusundan ayarlanır.</li>
         <li>Bütün oyunu analiz etmek için araç çubuğundaki <strong>🔍 Oyunu Analiz Et</strong> butonunu kullanın.</li>
       </ul>
@@ -772,7 +826,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <p>Araç çubuğundaki <strong>🎡</strong> butonuyla açılır.</p>
       <h3>Kaynak Seçimi</h3>
       <ul>
-        <li><strong>🌐 Lichess —</strong> Lichess puzzle veritabanından otomatik bulmaca çeker.</li>
+        <li><strong>🌐 Lichess —</strong> Lichess bulmacalarını internetten ya da <strong>Yerel (internetsiz)</strong> seçeneğiyle bilgisayarınızdan getirir.</li>
         <li><strong>📄 PGN —</strong> Kendi PGN (veya .cbh) dosyanızı yükleyerek bulmaca oluşturabilirsiniz.</li>
       </ul>
       <ul>
@@ -783,11 +837,19 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Ayar</th><th>Açıklama</th></tr></thead>
         <tbody class="td-normal">
-          <tr><td>Mod</td><td>Günlük Bulmaca / Rastgele</td></tr>
-          <tr><td>Rating</td><td>Başlangıç / Orta / İleri / Uzman</td></tr>
+          <tr><td>Mod</td><td>Günlük Bulmaca / Rastgele / Yerel (internetsiz)</td></tr>
+          <tr><td>Rating</td><td>Başlangıç / Orta / İleri / Uzman; yerel modda ayrıca 100'er puanlık seviye aralıkları (2400+ seviyeye kadar)</td></tr>
           <tr><td>Tema</td><td>Lichess'in ~65 resmi teması: Mat-1, Mat-2, Çatal, Bağlama, Oyun Sonu vb.</td></tr>
+          <tr><td>📖 Açılış seç</td><td>Seçtiğiniz açılıştan soru getirir (ör. Sicilya → Najdorf, Dragon)</td></tr>
         </tbody>
       </table></div>
+      <h3>Bulmaca Veritabanı (isteğe bağlı)</h3>
+      <ol class="steps">
+        <li><strong>database.lichess.org</strong> adresinden bulmaca dosyasını indirin ve sıkıştırılmış dosyayı açın (<code>lichess_db_puzzle.csv</code>).</li>
+        <li>Quiz Modu'nda <strong>🧩 Veritabanı</strong> satırındaki <strong>Veritabanını seç…</strong> düğmesiyle bu dosyayı gösterin. Kurulum birkaç dakika sürer.</li>
+        <li>Kurulumdan sonra CSV dosyasına gerek kalmaz. Veritabanı klasörünü başka bir bilgisayara taşırsanız içindeki <code>ChessE-bulmacalar.cepz</code> dosyasını göstermeniz yeterlidir.</li>
+      </ol>
+      <div class="callout info"><span class="callout-icon">💡</span><span><strong>Açılış Taktikleri paneli:</strong> ana ekranın sol kenarındaki <strong>›</strong> ile açılır ve açılış sorularını tahtanın yanında gösterir. <strong>Büyük tahtada çöz</strong> soruyu büyük pencerede açar.</span></div>
       <h3>PGN Quiz Modları</h3>
       <ul>
         <li><strong>Tüm hamleler —</strong> Her hamleyi sırayla tahmin edersiniz.</li>
@@ -832,11 +894,22 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       </ul>
     </div>
 
+    <div class="section" id="gif">
+      <div class="section-title"><span class="section-num">11b</span><h2>GIF / MP4 Olarak Kaydetme</h2></div>
+      <p>Oyunu, bir varyantı veya soru çözümünü kendi kendine oynayan bir görüntü olarak kaydeder. WhatsApp'ta ya da sosyal medyada paylaşmak için kullanabilirsiniz.</p>
+      <ol class="steps">
+        <li>Araç çubuğunda 💾 yanındaki <strong>GIF</strong> butonuna tıklayın.</li>
+        <li>Neyin kaydedileceğini seçin: bütün oyun, bulunduğunuz konumdan sonrası veya varyant.</li>
+        <li>Hamle süresini ve biçimi (<strong>GIF</strong> ya da <strong>MP4</strong>) seçip kaydedin.</li>
+      </ol>
+      <div class="callout info"><span class="callout-icon">💡</span><span><strong>WhatsApp Web için MP4 seçin.</strong> Dosyayı "Belge" olarak değil, <strong>Fotoğraflar ve videolar</strong> bölümünden ekleyin; yoksa oynamaz.</span></div>
+    </div>
+
     <div class="section" id="electron">
       <div class="section-title"><span class="section-num">12</span><h2>Masaüstü Özellikleri</h2></div>
       <ul>
         <li><strong>Menü Çubuğu:</strong> Dosya → PGN Aç (<kbd>Ctrl+O</kbd>), PGN Kaydet (<kbd>Ctrl+S</kbd>), Yerel Veritabanı…; Motor → En İyi Hamleyi Yap (<kbd>Ctrl+B</kbd>). Menü çubuğu temanın rengini alır; boş alandan tutup pencereyi taşıyabilirsiniz.</li>
-        <li><strong>Offline Çalışma:</strong> Çeviri, Lichess veritabanı ve Lichess bulmacaları dışındaki tüm özellikler (motor analizi ve diyagram tarama dahil) internet bağlantısı olmadan çalışır</li>
+        <li><strong>Offline Çalışma:</strong> Motor analizi, yerel veritabanı, arama, yerel bulmacalar ve diyagram tarama internetsiz çalışır. İnternet yalnızca ilk lisans girişi, güncellemeler, çeviri ve Lichess'ten canlı oyun / bulmaca almak için gerekir</li>
         <li><strong>Dosya ilişkilendirme:</strong> <code>.pgn</code> dosyaları çift tıklandığında Chesse'de açılır</li>
       </ul>
     </div>
@@ -857,43 +930,70 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
           <tr><td>B</td><td>Önceki oyun</td></tr>
           <tr><td>Ctrl+Shift+F</td><td>FEN yapıştır</td></tr>
           <tr><td>Ctrl+R</td><td>Tahtayı sıfırla</td></tr>
+          <tr><td>F11</td><td>Odak Modu</td></tr>
         </tbody>
       </table></div>
     </div>
 
-    <div class="section" id="lichess">
-      <div class="section-title"><span class="section-num">14</span><h2>Lichess Usta Oyunları Veritabanı</h2></div>
+    <div class="section" id="localdb">
+      <div class="section-title"><span class="section-num">14</span><h2>Yerel Usta Veritabanı (İnternetsiz)</h2></div>
+      <p>Kendi PGN veya ChessBase arşivinizden bilgisayarınızda bir usta oyunları veritabanı oluşturur. Ağaç sekmesi tahtadaki konumun oyunlarını buradan getirir. İnternet, üyelik ya da API anahtarı gerekmez.</p>
+      <h3>Veritabanı Oluşturma</h3>
+      <ol class="steps">
+        <li>Büyük bir oyun arşivi hazırlayın: <code>.pgn</code> (ör. <strong>Caissabase</strong>, <strong>TWIC</strong>) veya doğrudan ChessBase <code>.cbh</code> dosyası. .cbh dosyasını PGN'e çevirmeniz gerekmez. Program oyun verisi dağıtmaz.</li>
+        <li><strong>Dosya → Yerel Veritabanı…</strong> penceresini açın, dosyayı ve kayıt klasörünü seçin.</li>
+        <li><strong>Elo sınırını</strong> ayarlayın (varsayılan 2100, iki oyuncu için de). Elo'suz 1970 öncesi klasik oyunlar da dahil edilir.</li>
+        <li>Oluşturmayı başlatın. Süre ve disk alanı arşivin büyüklüğüne bağlıdır; milyonlarca oyunda birkaç GB boş yer ayırın.</li>
+      </ol>
+      <h3>Kullanım</h3>
       <ul>
-        <li>Tahta pozisyonu değiştiğinde <strong>Ağaç</strong> sekmesi otomatik olarak lichess veritabanını sorgular.</li>
+        <li>Ağaç sekmesinde kaynağı seçin: <strong>DB</strong> (yerel) veya <strong>Lichess</strong>. Yerel veritabanı kuruluysa program DB ile açılır.</li>
+        <li>Her konum için en yüksek Elo'lu <strong>500</strong> modern ve <strong>30</strong> klasik oyun listelenir; <strong>Daha fazla göster</strong> ile devamı gelir.</li>
+        <li>Listeyi sonuca (1-0, ½-½, 0-1) ve yıla göre süzebilir, oyuncu adıyla bütün veritabanında arama yapabilirsiniz.</li>
+        <li>Oyunları <kbd>Ctrl</kbd> / <kbd>Shift</kbd>+tık ile seçip sağ tıklayın: ana tahtada aç, referans tahtada aç veya kopyala.</li>
+        <li>📝 işareti yorumlu veya varyantlı oyunları gösterir.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="dbsearch">
+      <div class="section-title"><span class="section-num">14b</span><h2>Veritabanında Ara</h2></div>
+      <p>Yerel veritabanınızdaki oyunları konuma, materyale, taktiğe veya stratejiye göre arar. <strong>Ağaç</strong> sekmesindeki <strong>🔎</strong> düğmesiyle açılır; önce <a href="#localdb" style="color:var(--accent2)">Yerel Veritabanı</a> kurulmuş olmalıdır.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Sekme</th><th>Ne arar?</th></tr></thead>
+        <tbody class="td-normal">
+          <tr><td>Konum</td><td>Tahtadaki konumu ya da benzerlerini. Benzerlik oranı ayarlanabilir (varsayılan %50).</td></tr>
+          <tr><td>Materyal</td><td>Taş sayılarına göre oyun sonlarını. <strong>Kale sonu</strong>, <strong>Fil sonu</strong>, <strong>At sonu</strong> ve <strong>Zıt renkli filler</strong> için hazır düğmeler vardır.</td></tr>
+          <tr><td>Taktik</td><td>Çatal, açmaz (pin), şiş, açık atak, arka sıra matı, kazandıran feda, mat fedası ve diğer temaları.</td></tr>
+          <tr><td>Strateji</td><td>İzole piyon, geçer piyon, geri piyon, fil çifti, açık hat ve benzeri yapıları.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>Taktik ve stratejide <strong>Sıkı / Normal / Geniş</strong> seçeneği sonuç sayısını belirler. <strong>Kazandıran</strong> seçeneği, çatal, açmaz ve şişte yalnızca materyal kazandıran örnekleri getirir.</li>
+        <li>Sonuç, en düşük Elo ve en çok sonuç sayısı ile aramayı daraltabilirsiniz.</li>
+        <li>Bulunan oyun aranan hamlede açılır ve o hamle kırmızı işaretlenir.</li>
+        <li>Oyunu küçük tahtada izleyebilir, ana tahtada veya referans tahtada açabilirsiniz.</li>
+      </ul>
+      <div class="callout info"><span class="callout-icon">💡</span><span>Materyal, taktik ve strateji aramaları genellikle birkaç saniye sürer. Büyük veritabanlarında konum araması bir iki dakika sürebilir.</span></div>
+    </div>
+
+    <div class="section" id="lichess">
+      <div class="section-title"><span class="section-num">14c</span><h2>Lichess Usta Oyunları (İsteğe Bağlı)</h2></div>
+      <p>Yerel veritabanı kurmadıysanız usta oyunları Lichess'ten alınabilir. Yerel veritabanını kullanıyorsanız bu bölüme ihtiyacınız yoktur.</p>
+      <ul>
+        <li>Ağaç sekmesinde kaynak olarak <strong>Lichess</strong>'i seçin; konum değiştikçe en çok 15 usta oyunu listelenir.</li>
         <li><strong>Ana Tahtaya Aktar</strong> butonuyla mini tahtadaki oyun ana tahtaya yüklenir.</li>
-        <li>Bu özellik internet bağlantısı gerektirir. İnternet yoksa <a href="#localdb" style="color:var(--accent2)">Yerel Veritabanı</a> kullanılabilir; liste üstündeki <strong>Oto | Lichess | DB</strong> seçicisi kaynağı belirler.</li>
+        <li>İnternet bağlantısı ve Lichess token'ı gerekir.</li>
       </ul>
       <h3>Lichess API Token</h3>
       <ul>
-        <li>Token girilmezse oyunlar listelenmez.</li>
         <li>Token almak için: <strong>lichess.org → Ayarlar → API erişim token'ları</strong></li>
-        <li>Token <code>lip_</code> ile başlar ve yerel olarak saklanır.</li>
+        <li>Token <code>lip_</code> ile başlar ve yalnızca bilgisayarınızda saklanır.</li>
       </ul>
       <div class="callout warn"><span class="callout-icon">⚠️</span><span>Lichess veritabanı ücretsiz bir hizmettir. Lichess isterse bu hizmeti sona erdirebilir.</span></div>
     </div>
 
-    <div class="section" id="localdb">
-      <div class="section-title"><span class="section-num">14c</span><h2>Yerel Usta Veritabanı (İnternetsiz)</h2></div>
-      <p>Ağaç sekmesindeki usta oyunlarını internet olmadan da görebilmeniz için kendi PGN arşivinizden bilgisayarınızda bir veritabanı oluşturur.</p>
-      <ol class="steps">
-        <li>Büyük bir usta oyunları PGN dosyası edinin (ör. <strong>Caissabase</strong>, <strong>TWIC</strong>). Program veri dağıtmaz; dosyayı kendiniz indirirsiniz.</li>
-        <li><strong>Dosya → Yerel Veritabanı…</strong> penceresini açın, PGN dosyasını ve kayıt klasörünü seçin.</li>
-        <li><strong>Elo sınırını</strong> ayarlayın (varsayılan 2100, iki oyuncu için de). Elo'suz 1970 öncesi klasik oyunlar da dahil edilir.</li>
-        <li>Oluşturmayı başlatın. Büyük arşivlerde uzun sürebilir ve birkaç yüz MB yer kaplar.</li>
-      </ol>
-      <ul>
-        <li>Ağaç sekmesinde kaynak seçin: <strong>Oto</strong> (internet varsa Lichess, yoksa yerel), <strong>Lichess</strong> veya <strong>DB</strong> (her zaman yerel).</li>
-        <li>Her pozisyon için en yüksek Elo'lu <strong>50</strong> modern oyun ve en fazla <strong>10</strong> klasik oyun listelenir.</li>
-      </ul>
-    </div>
-
     <div class="section" id="books">
-      <div class="section-title"><span class="section-num">14b</span><h2>Açılış Kitapları</h2></div>
+      <div class="section-title"><span class="section-num">14d</span><h2>Açılış Kitapları</h2></div>
       <p><strong>Ağaç</strong> sekmesindeki <strong>Kitap Yükle</strong> butonuyla bir açılış kitabı açabilirsiniz; mevcut pozisyondaki kitap hamleleri listelenir.</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Biçim</th><th>Açıklama</th></tr></thead>
@@ -907,6 +1007,10 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
 
     <div class="section" id="faq">
       <div class="section-title"><span class="section-num">15</span><h2>Sık Sorulan Sorular</h2></div>
+      <h3>Ağaç sekmesinde usta oyunu çıkmıyor</h3>
+      <ul><li><a href="#localdb" style="color:var(--accent2)">Yerel Veritabanı</a> kurun veya kaynak olarak Lichess'i seçip token girin.</li></ul>
+      <h3>GIF WhatsApp'ta oynamıyor</h3>
+      <ul><li>MP4 olarak kaydedip Fotoğraflar ve videolar bölümünden gönderin.</li></ul>
       <h3>Harici motor listede görünmüyor</h3>
       <ul><li>Motor dosyasının UCI protokolünü desteklediğinden emin olun.</li></ul>
       <h3>Tahta boş görünüyor</h3>
@@ -925,6 +1029,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
           <tr><td>lichess.org</td><td>Usta oyunları veritabanı — <a href="https://lichess.org" style="color:var(--accent2)">lichess.org</a> — AGPL v3</td></tr>
           <tr><td>Electron</td><td><a href="https://www.electronjs.org" style="color:var(--accent2)">electronjs.org</a> — MIT</td></tr>
           <tr><td>chess.js</td><td><a href="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" style="color:var(--accent2)">chess.min.js v0.10.3</a> — BSD</td></tr>
+          <tr><td>three.js</td><td>3D tahta — <a href="https://threejs.org" style="color:var(--accent2)">threejs.org</a> — MIT</td></tr>
           <tr><td>chess-openings</td><td>Açılış Ansiklopedisi adları ve ECO kodları — <a href="https://github.com/lichess-org/chess-openings" style="color:var(--accent2)">github.com/lichess-org/chess-openings</a> — CC0</td></tr>
           <tr><td>chess-eco-codes</td><td><a href="https://github.com/kevinludwig/chess-eco-codes" style="color:var(--accent2)">github.com/kevinludwig/chess-eco-codes</a> — MIT</td></tr>
           <tr><td>PDF.js</td><td>PDF görüntüleme — <a href="https://mozilla.github.io/pdf.js/" style="color:var(--accent2)">mozilla.github.io/pdf.js</a> — Apache 2.0</td></tr>
@@ -973,7 +1078,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
     tagQuiz: "Quiz Mode",
     heroBadge: "USER GUIDE",
     heroTitle: "Chesse <span>Guide</span>",
-    heroDesc: "Load, analyze and annotate chess games in PGN and ChessBase format, play against the engine, explore openings in the encyclopedia, scan diagrams from books and prepare worksheets for your students. A Windows desktop application.",
+    heroDesc: "Load, analyze and annotate chess games in PGN and ChessBase format, play against the engine, search your own database by position and tactics, explore openings in the encyclopedia, scan diagrams from books and prepare worksheets for your students. A Windows desktop application.",
     nav: [
       { label: "Overview", href: "#overview", icon: "♟" },
       { label: "Interface", href: "#interface", icon: "🖥" },
@@ -981,6 +1086,8 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       { label: "PGN Library", href: "#library", icon: "📚" },
       { label: "Opening Encyclopedia", href: "#encyclopedia", icon: "📖" },
       { label: "Using the Board", href: "#board", icon: "♞" },
+      { label: "3D Board", href: "#board3d", icon: "🧊" },
+      { label: "Reference Board", href: "#refboard", icon: "🪟" },
       { label: "Navigation", href: "#navigation", icon: "🧭" },
       { label: "Comments & Symbols", href: "#comments", icon: "💬" },
       { label: "FEN Operations", href: "#fen", icon: "🔢" },
@@ -991,10 +1098,12 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       { label: "Quiz Mode", href: "#quiz", icon: "🔍" },
       { label: "Teacher Mode", href: "#teacher", icon: "👨‍🏫" },
       { label: "PGN Saving", href: "#save", icon: "💾" },
+      { label: "Save as GIF / MP4", href: "#gif", icon: "🎞️" },
       { label: "Desktop Features", href: "#electron", icon: "🖥️" },
       { label: "Keyboard Shortcuts", href: "#shortcuts", icon: "⌨️" },
-      { label: "Lichess Database", href: "#lichess", icon: "🌐" },
       { label: "Local Database", href: "#localdb", icon: "🗄️" },
+      { label: "Search the Database", href: "#dbsearch", icon: "🔎" },
+      { label: "Lichess Games", href: "#lichess", icon: "🌐" },
       { label: "Opening Books", href: "#books", icon: "📖" },
       { label: "FAQ", href: "#faq", icon: "❓" },
       { label: "Credits", href: "#credits", icon: "🏆" },
@@ -1006,6 +1115,10 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <div class="section-title"><span class="section-num">01</span><h2>Overview</h2></div>
       <p>Chesse lets you load and analyze chess games in PGN format, navigate variations, run engine analysis, and save annotated games. Runs as a Windows desktop application.</p>
       <div class="feature-grid">
+        <div class="feat-card" onclick="scrollToSection('board3d')"><div class="feat-icon">🧊</div><div class="feat-title">3D Board</div><div class="feat-desc">Follow games on a three-dimensional board</div></div>
+        <div class="feat-card" onclick="scrollToSection('dbsearch')"><div class="feat-icon">🔎</div><div class="feat-title">Search the Database</div><div class="feat-desc">By position, material, tactics and strategy</div></div>
+        <div class="feat-card" onclick="scrollToSection('gif')"><div class="feat-icon">🎞️</div><div class="feat-title">Save as GIF / MP4</div><div class="feat-desc">Share a game as a self-playing clip</div></div>
+        <div class="feat-card" onclick="scrollToSection('refboard')"><div class="feat-icon">🪟</div><div class="feat-title">Reference Board</div><div class="feat-desc">Open a second game in its own window</div></div>
         <div class="feat-card" onclick="scrollToSection('loading')"><div class="feat-icon">📂</div><div class="feat-title">Loading PGN</div><div class="feat-desc">File or paste — single and multi-game</div></div>
         <div class="feat-card" onclick="scrollToSection('board')"><div class="feat-icon">♟</div><div class="feat-title">Interactive Board</div><div class="feat-desc">Make moves by clicking or drag-and-drop</div></div>
         <div class="feat-card" onclick="scrollToSection('navigation')"><div class="feat-icon">🌳</div><div class="feat-title">Variation Tree</div><div class="feat-desc">View and navigate nested variations</div></div>
@@ -1040,7 +1153,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <ul>
         <li><strong>📚 Main —</strong> PGN Library (the files you have opened).</li>
         <li><strong>🎮 Games —</strong> List of all games in the open file.</li>
-        <li><strong>🌳 Tree —</strong> Opening tree, Lichess master games and opening books.</li>
+        <li><strong>🌳 Tree —</strong> Opening tree, master games (local database or Lichess) and opening books.</li>
         <li><strong>📖 PGN —</strong> Notation, comments and variations of the current game.</li>
       </ul>
       <h3>Top Bar</h3>
@@ -1084,8 +1197,9 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
           <tr><td>FEN</td><td>Copies / pastes the position</td></tr>
           <tr><td>Paste Game</td><td>Opens PGN text from the clipboard as a game</td></tr>
           <tr><td>💾</td><td>Saves the game as PGN</td></tr>
+          <tr><td>GIF</td><td>Saves the game as GIF or MP4 (<a href="#gif" style="color:var(--accent2)">details</a>)</td></tr>
           <tr><td>💾 (orange)</td><td>Saves a game opened from a file back into the same PGN file (only shown in that case)</td></tr>
-          <tr><td>🎨</td><td>View Settings: board and piece style, notation font and size, Aa / ♞</td></tr>
+          <tr><td>🎨</td><td>View Settings: board and piece style, 3D board, notation font and size, Aa / ♞</td></tr>
           <tr><td>🎡</td><td>Quiz Mode</td></tr>
           <tr><td>🏁</td><td>Analyses the game with the engine</td></tr>
           <tr><td>⏱️</td><td>Timed game against the engine</td></tr>
@@ -1100,7 +1214,8 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
         <li>Use <strong>Select Theme</strong> to choose one of 8 colour themes: Dark, Slate, Beige, Khaki, Light, Mint, Ice, Parchment.</li>
         <li>The menu bar at the very top of the window (File, Engine, View…) and the minimize / maximize / close buttons follow the selected theme color too.</li>
         <li>When the right panel gets narrow, the toolbar first shrinks, then wraps to a second row; no button is ever hidden.</li>
-        <li>In <strong>🎨 View Settings</strong> you can change the board and piece style and the notation font and size. The <strong>Aa / ♞</strong> buttons show pieces in the notation as letters (Nf3) or figurines (♘f3); the choice also applies in Teacher Mode.</li>
+        <li>In <strong>🎨 View Settings</strong> you can change the board and piece style and the notation font and size. The <strong>Aa / ♞</strong> buttons show pieces in the notation as letters or figurines (♘f3). Letters follow the interface language: <strong>Nf3</strong> in English, <strong>Af3</strong> in Turkish. PGN files are always saved with standard letters; the choice also applies in Teacher Mode.</li>
+        <li><strong>Focus Mode (<kbd>F11</kbd>):</strong> the program goes full screen and the engine panel closes, leaving more room for the notation.</li>
       </ul>
     </div>
 
@@ -1145,8 +1260,17 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
         <li>Every PGN you load is automatically added to the library.</li>
         <li>Files are shown in a ChessBase-style <strong>icon grid</strong>; the icon is picked automatically from the file name (openings, tactics, endgame, puzzles…). ChessBase files show a <strong>cbh</strong> badge.</li>
         <li>Click an icon to load the file immediately. The <strong>L / M / S / XS</strong> buttons change the icon size.</li>
-        <li>The library holds up to <strong>50</strong> files; when full, the oldest entry drops out. Use <strong>✕</strong> on an icon to remove an entry from the list.</li>
+        <li><strong>📚 Bookshelf view:</strong> the 📚 button next to the size buttons lines the files up like books on wooden shelves.</li>
+        <li>The library holds up to <strong>100</strong> files; when full, the oldest entry drops out. Use <strong>✕</strong> on an icon to remove an entry from the list.</li>
         <li><strong>Merging:</strong> press the <strong>🔗</strong> button, select the PGNs you want to combine and click <strong>Merge</strong>; they are collected into a single file. The original files are not changed.</li>
+      </ul>
+      <h3>Copying and Moving Games</h3>
+      <ul>
+        <li><strong>From the Games tab:</strong> select games, right-click and copy; in the <strong>Main</strong> tab right-click the target PGN and paste. The games are added to the end of the file.</li>
+        <li><strong>In the Main tab:</strong> select several files with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>+click and use <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd>, or drag one icon onto another PGN.</li>
+        <li>The source can be PGN or .cbh; the target must be a PGN.</li>
+        <li>The <strong>＋</strong> button creates a new, empty PGN file.</li>
+        <li>Right-click an icon to show the file in its Windows folder.</li>
       </ul>
       <div class="callout info"><span class="callout-icon">💡</span><span><strong>Note:</strong> The library is persistent; it is kept when you close and reopen the program. Removing an entry from the list does not delete the file from your computer.</span></div>
     </div>
@@ -1180,6 +1304,40 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <ul>
         <li>Click a move and press <kbd>Space</kbd>, or click the ⏯️ button.</li>
         <li>Adjust the speed with the <strong>Speed</strong> slider on the toolbar.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="board3d">
+      <div class="section-title"><span class="section-num">04b</span><h2>3D Board</h2></div>
+      <p>The board opens in three dimensions in the same place as the 2D board. Making moves and stepping through the notation work the same way.</p>
+      <ol class="steps">
+        <li>Open <strong>🎨 View Settings</strong> on the toolbar and press the <strong>3D</strong> button in the <strong>🧊 3D Board</strong> row.</li>
+        <li>Use <strong>⚙</strong> at the top right of the board to choose the piece set, board, viewing angle and lighting.</li>
+        <li>The <strong>2D</strong> button at the top right returns to the normal board.</li>
+      </ol>
+      <ul>
+        <li>There are <strong>11 piece sets</strong> (Red, Staunton, Tournament, Wood, Classic, Hero…) and <strong>9 boards</strong> (Mahogany, Walnut, Ebony, Green, Blue…).</li>
+        <li>To flip the board, click the round button in the bottom-left corner.</li>
+        <li>Arrows are shown on the 3D board too, and the king topples on checkmate.</li>
+      </ul>
+      <div class="callout info"><span class="callout-icon">💡</span><span>The 3D board is off by default. If an older computer slows down, use the 2D board.</span></div>
+    </div>
+
+    <div class="section" id="refboard">
+      <div class="section-title"><span class="section-num">04c</span><h2>Reference Board</h2></div>
+      <p>Opens another game in a separate window without disturbing your work on the main board. This window is read-only.</p>
+      <h3>How to Open It</h3>
+      <ul>
+        <li>In the <strong>Games</strong> tab, right-click a game and choose to open it on a new board; the list appears on the left and the game you clicked is opened.</li>
+        <li>In the <strong>Main</strong> tab, right-click a file to list all its games on the reference board.</li>
+        <li>For DB games in the <strong>Tree</strong> tab and for search results: right-click → <strong>Open on reference board</strong>.</li>
+      </ul>
+      <h3>Features</h3>
+      <ul>
+        <li>It has its own engine and analyses independently of the main board.</li>
+        <li>The game list on the left can be hidden with <strong>«</strong>.</li>
+        <li>You can copy the game and paste it into another PGN.</li>
+        <li>If a game quoted in the notation is in the same file, it is shown as a link; click it to open that game on the reference board.</li>
       </ul>
     </div>
 
@@ -1270,6 +1428,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
         <li>Click the <strong>⚙️</strong> button on the toolbar — the analysis panel switches from <strong>Engine: Inactive</strong> to active; click again to stop.</li>
         <li>The panel shows an evaluation bar, the best move and several candidate lines.</li>
         <li>Click the <strong>best move</strong> line to play that move on the board.</li>
+        <li>The score is always shown from <strong>White's</strong> side: <strong>+</strong> White is better, <strong>−</strong> Black is better.</li>
         <li>Set the search depth in the panel's <strong>Depth</strong> box.</li>
         <li>To analyse the whole game, use the <strong>🔍 Analyse Game</strong> button on the toolbar.</li>
       </ul>
@@ -1302,7 +1461,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <p>Opened with the <strong>🎡</strong> button on the toolbar.</p>
       <h3>Source Selection</h3>
       <ul>
-        <li><strong>🌐 Lichess —</strong> Fetches puzzles automatically from Lichess.</li>
+        <li><strong>🌐 Lichess —</strong> Gets Lichess puzzles online, or from your own computer with the <strong>Local (offline)</strong> option.</li>
         <li><strong>📄 PGN —</strong> Load your own PGN (or .cbh) file to create exercises.</li>
       </ul>
       <ul>
@@ -1313,11 +1472,19 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Setting</th><th>Description</th></tr></thead>
         <tbody class="td-normal">
-          <tr><td>Mode</td><td>Daily Puzzle / Random</td></tr>
-          <tr><td>Rating</td><td>Beginner / Intermediate / Advanced / Expert</td></tr>
+          <tr><td>Mode</td><td>Daily Puzzle / Random / Local (offline)</td></tr>
+          <tr><td>Rating</td><td>Beginner / Intermediate / Advanced / Expert; in local mode also 100-point level ranges (up to 2400+)</td></tr>
           <tr><td>Theme</td><td>All ~65 official Lichess themes: Mate-1, Mate-2, Fork, Pin, Endgame etc.</td></tr>
+          <tr><td>📖 Choose opening</td><td>Puzzles from the opening you pick (e.g. Sicilian → Najdorf, Dragon)</td></tr>
         </tbody>
       </table></div>
+      <h3>Puzzle Database (optional)</h3>
+      <ol class="steps">
+        <li>Download the puzzle file from <strong>database.lichess.org</strong> and unpack it (<code>lichess_db_puzzle.csv</code>).</li>
+        <li>In Quiz Mode, use the choose-database button in the <strong>🧩 Database</strong> row to select this file. Building takes a few minutes.</li>
+        <li>After that the CSV file is no longer needed. If you move the database folder to another computer, just select the <code>ChessE-bulmacalar.cepz</code> file inside it.</li>
+      </ol>
+      <div class="callout info"><span class="callout-icon">💡</span><span><strong>Opening Tactics panel:</strong> opens with <strong>›</strong> on the left edge of the main screen and shows opening puzzles next to the board. You can also open a puzzle on a large board.</span></div>
       <h3>PGN Quiz Modes</h3>
       <ul>
         <li><strong>All moves —</strong> Guess every move in order.</li>
@@ -1362,11 +1529,22 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
       </ul>
     </div>
 
+    <div class="section" id="gif">
+      <div class="section-title"><span class="section-num">11b</span><h2>Save as GIF / MP4</h2></div>
+      <p>Saves a game, a variation or a puzzle solution as a clip that plays by itself. Use it to share on WhatsApp or social media.</p>
+      <ol class="steps">
+        <li>Click the <strong>GIF</strong> button next to 💾 on the toolbar.</li>
+        <li>Choose what to save: the whole game, from the current position on, or the variation.</li>
+        <li>Choose the time per move and the format (<strong>GIF</strong> or <strong>MP4</strong>), then save.</li>
+      </ol>
+      <div class="callout info"><span class="callout-icon">💡</span><span><strong>Choose MP4 for WhatsApp Web.</strong> Attach the file under <strong>Photos &amp; videos</strong>, not as a document; otherwise it won't play.</span></div>
+    </div>
+
     <div class="section" id="electron">
       <div class="section-title"><span class="section-num">12</span><h2>Desktop Features</h2></div>
       <ul>
         <li><strong>Menu Bar:</strong> File → Open PGN (<kbd>Ctrl+O</kbd>), Save PGN (<kbd>Ctrl+S</kbd>), Local Database…; Engine → Play Best Move (<kbd>Ctrl+B</kbd>). The menu bar follows the theme color; drag its empty area to move the window.</li>
-        <li><strong>Offline Operation:</strong> All features except translation, the Lichess database and Lichess puzzles (including engine analysis and diagram scanning) work without internet</li>
+        <li><strong>Offline Operation:</strong> Engine analysis, the local database, searching, local puzzles and diagram scanning work without internet. A connection is only needed for the first license activation, updates, translation and live games / puzzles from Lichess</li>
         <li><strong>File association:</strong> <code>.pgn</code> files open in Chesse when double-clicked</li>
       </ul>
     </div>
@@ -1387,43 +1565,70 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
           <tr><td>B</td><td>Previous game</td></tr>
           <tr><td>Ctrl+Shift+F</td><td>Paste FEN</td></tr>
           <tr><td>Ctrl+R</td><td>Reset the board</td></tr>
+          <tr><td>F11</td><td>Focus Mode</td></tr>
         </tbody>
       </table></div>
     </div>
 
-    <div class="section" id="lichess">
-      <div class="section-title"><span class="section-num">14</span><h2>Lichess Master Games Database</h2></div>
+    <div class="section" id="localdb">
+      <div class="section-title"><span class="section-num">14</span><h2>Local Master Games Database (Offline)</h2></div>
+      <p>Builds a master games database on your computer from your own PGN or ChessBase archive. The Tree tab gets the games for the current position from it. No internet, account or API key is needed.</p>
+      <h3>Building the Database</h3>
+      <ol class="steps">
+        <li>Prepare a large game archive: a <code>.pgn</code> file (e.g. <strong>Caissabase</strong>, <strong>TWIC</strong>) or a ChessBase <code>.cbh</code> file directly. You don't need to convert .cbh to PGN. The program doesn't ship any game data.</li>
+        <li>Open <strong>File → Local Database…</strong> and choose the file and the folder to store the database.</li>
+        <li>Set the <strong>Elo threshold</strong> (default 2100, for both players). Classic pre-1970 games without Elo are included.</li>
+        <li>Start building. Time and disk space depend on the size of the archive; allow a few GB for millions of games.</li>
+      </ol>
+      <h3>Using It</h3>
       <ul>
-        <li>The <strong>Tree</strong> tab automatically queries lichess when the position changes.</li>
+        <li>Choose the source in the Tree tab: <strong>DB</strong> (local) or <strong>Lichess</strong>. If a local database is installed, the program starts with DB.</li>
+        <li>For each position, the <strong>500</strong> highest-rated modern games and <strong>30</strong> classic games are listed; you can load more at the end of the list.</li>
+        <li>Filter the list by result (1-0, ½-½, 0-1) and year, or search the whole database by player name.</li>
+        <li>Select games with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>+click and right-click: open on main board, open on reference board or copy.</li>
+        <li>The 📝 mark shows games with comments or variations.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="dbsearch">
+      <div class="section-title"><span class="section-num">14b</span><h2>Search the Database</h2></div>
+      <p>Searches the games in your local database by position, material, tactics or strategy. Open it with the <strong>🔎</strong> button in the <strong>Tree</strong> tab; the <a href="#localdb" style="color:var(--accent2)">Local Database</a> must be built first.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Tab</th><th>What it finds</th></tr></thead>
+        <tbody class="td-normal">
+          <tr><td>Position</td><td>The position on the board or similar ones. The similarity can be adjusted (default 50%).</td></tr>
+          <tr><td>Material</td><td>Endings by number of pieces. There are ready-made buttons for <strong>Rook ending</strong>, <strong>Bishop ending</strong>, <strong>Knight ending</strong> and <strong>Opposite bishops</strong>.</td></tr>
+          <tr><td>Tactics</td><td>Fork, pin, skewer, discovered attack, back-rank mate, winning sacrifice, mating sacrifice and other themes.</td></tr>
+          <tr><td>Strategy</td><td>Isolated pawn, passed pawn, backward pawn, bishop pair, open file and similar structures.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>In Tactics and Strategy, a strict / normal / broad setting controls how many results you get. For forks, pins and skewers you can also ask only for examples that really win material.</li>
+        <li>Narrow the search by result, minimum Elo and maximum number of results.</li>
+        <li>A found game opens at the matching move, which is marked in red.</li>
+        <li>You can follow the game on the small board, or open it on the main board or the reference board.</li>
+      </ul>
+      <div class="callout info"><span class="callout-icon">💡</span><span>Material, tactics and strategy searches usually take a few seconds. In large databases a position search can take a minute or two.</span></div>
+    </div>
+
+    <div class="section" id="lichess">
+      <div class="section-title"><span class="section-num">14c</span><h2>Lichess Master Games (Optional)</h2></div>
+      <p>If you haven't built a local database, master games can come from Lichess. If you use the local database, you don't need this section.</p>
+      <ul>
+        <li>Choose <strong>Lichess</strong> as the source in the Tree tab; up to 15 master games are listed as the position changes.</li>
         <li><strong>Transfer to Main Board</strong> loads the mini-board game onto the main board.</li>
-        <li>Requires an internet connection. When offline, use the <a href="#localdb" style="color:var(--accent2)">Local Database</a>; the <strong>Oto | Lichess | DB</strong> switch above the list selects the source.</li>
+        <li>An internet connection and a Lichess token are required.</li>
       </ul>
       <h3>Lichess API Token</h3>
       <ul>
-        <li>Token is required — without it, games won't be listed.</li>
         <li>Get a token at: <strong>lichess.org → Settings → API access tokens</strong></li>
-        <li>Token starts with <code>lip_</code> and is stored locally.</li>
+        <li>The token starts with <code>lip_</code> and is stored only on your computer.</li>
       </ul>
       <div class="callout warn"><span class="callout-icon">⚠️</span><span>The Lichess database is a free service. Lichess may terminate it at any time.</span></div>
     </div>
 
-    <div class="section" id="localdb">
-      <div class="section-title"><span class="section-num">14c</span><h2>Local Master Games Database (Offline)</h2></div>
-      <p>Builds a database on your computer from your own PGN archive, so the master games in the Tree tab work without an internet connection.</p>
-      <ol class="steps">
-        <li>Get a large master games PGN file (e.g. <strong>Caissabase</strong>, <strong>TWIC</strong>). The program doesn't ship any data; you download the file yourself.</li>
-        <li>Open <strong>File → Local Database…</strong> and choose the PGN file and the folder to store the database.</li>
-        <li>Set the <strong>Elo threshold</strong> (default 2100, for both players). Classic pre-1970 games without Elo are included.</li>
-        <li>Start building. Large archives can take a while and need a few hundred MB.</li>
-      </ol>
-      <ul>
-        <li>Choose the source in the Tree tab: <strong>Oto</strong> (Lichess when online, local when offline), <strong>Lichess</strong> or <strong>DB</strong> (always local).</li>
-        <li>For each position, the <strong>50</strong> highest-rated modern games and up to <strong>10</strong> classic games are listed.</li>
-      </ul>
-    </div>
-
     <div class="section" id="books">
-      <div class="section-title"><span class="section-num">14b</span><h2>Opening Books</h2></div>
+      <div class="section-title"><span class="section-num">14d</span><h2>Opening Books</h2></div>
       <p>Open an opening book with the <strong>Load Book</strong> button in the <strong>Tree</strong> tab; the book moves for the current position are listed.</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Format</th><th>Description</th></tr></thead>
@@ -1437,6 +1642,10 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
 
     <div class="section" id="faq">
       <div class="section-title"><span class="section-num">15</span><h2>Frequently Asked Questions</h2></div>
+      <h3>No master games in the Tree tab</h3>
+      <ul><li>Build the <a href="#localdb" style="color:var(--accent2)">Local Database</a>, or choose Lichess as the source and enter a token.</li></ul>
+      <h3>The GIF doesn't play in WhatsApp</h3>
+      <ul><li>Save it as MP4 and send it under Photos &amp; videos.</li></ul>
       <h3>External engine not showing in list</h3>
       <ul><li>Make sure the engine supports the UCI protocol.</li></ul>
       <h3>Board appears empty</h3>
@@ -1455,6 +1664,7 @@ Round  ECO   WhiteElo  BlackElo  FEN</code></pre>
           <tr><td>lichess.org</td><td>Master games database — <a href="https://lichess.org" style="color:var(--accent2)">lichess.org</a> — AGPL v3</td></tr>
           <tr><td>Electron</td><td><a href="https://www.electronjs.org" style="color:var(--accent2)">electronjs.org</a> — MIT</td></tr>
           <tr><td>chess.js</td><td><a href="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" style="color:var(--accent2)">chess.min.js v0.10.3</a> — BSD</td></tr>
+          <tr><td>three.js</td><td>3D board — <a href="https://threejs.org" style="color:var(--accent2)">threejs.org</a> — MIT</td></tr>
           <tr><td>chess-openings</td><td>Opening Encyclopedia names and ECO codes — <a href="https://github.com/lichess-org/chess-openings" style="color:var(--accent2)">github.com/lichess-org/chess-openings</a> — CC0</td></tr>
           <tr><td>chess-eco-codes</td><td><a href="https://github.com/kevinludwig/chess-eco-codes" style="color:var(--accent2)">github.com/kevinludwig/chess-eco-codes</a> — MIT</td></tr>
           <tr><td>PDF.js</td><td>PDF rendering — <a href="https://mozilla.github.io/pdf.js/" style="color:var(--accent2)">mozilla.github.io/pdf.js</a> — Apache 2.0</td></tr>
