@@ -275,6 +275,31 @@
         to {transform: scale(1);}
     }
 
+    /* ── Yenilikler: tanıtım videosu + resimler ── */
+    .news { margin-bottom: 50px; }
+    .news h2 { color: #1abc9c; text-align: center; margin: 0 0 18px; }
+    .news-top { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+    .news-top video {
+        flex: 2 1 420px; min-width: 0; width: 100%; height: auto; aspect-ratio: 848 / 462; background: #000;
+        border-radius: 12px; border: 1px solid rgba(26,188,156,0.5); box-shadow: 0 0 16px rgba(26,188,156,0.35);
+    }
+    .news-text { flex: 1 1 260px; }
+    .news-text ul { list-style: none; margin: 0 0 18px; padding: 0; }
+    .news-text li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #c8e0dc; font-size: 15px; line-height: 1.5; }
+    .news-text li b { color: #fff; }
+    .news-btn {
+        display: block; text-align: center; background: #ff8c00; color: #0b1d2a; font-weight: bold;
+        text-decoration: none; padding: 13px 18px; border-radius: 8px;
+    }
+    .news-btn:hover { filter: brightness(1.12); }
+    .news-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 20px; }
+    .news-shots figure { margin: 0; }
+    .news-shots img {
+        display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; cursor: pointer;
+        border-radius: 10px; border: 1px solid rgba(26,188,156,0.3);
+    }
+    .news-shots figcaption { text-align: center; color: #b0c8c4; font-size: 13px; margin-top: 7px; }
+
     @media (max-width: 600px) {
         .feature-section { flex-direction: column; }
     }
@@ -313,6 +338,21 @@
     <div class="intro">
         <h2 id="introTitle">İnteraktif Satranç Ders Paketi</h2>
         <p id="introText">Bu program, satranç açılışlarını usta partileri üzerinden interaktif bir ortamda öğrenmenizi sağlar. Sadece okumak değil — hamleleri tıklayarak veya sürükleyerek oynayın, quiz sorularını çözün, tahmin modunda tüm diziyi tekrarlayın. Stockfish motoru ile istediğiniz pozisyonu analiz edin veya bilgisayara karşı oynayın.</p>
+    </div>
+
+    <!-- YENİLİKLER: video + resimler (resimler dile göre değişir, bkz. applyLang) -->
+    <div class="news">
+        <h2 id="newsTitle"></h2>
+        <div class="news-top">
+            <video id="newsVideo" autoplay muted loop playsinline controls preload="metadata" width="848" height="462" poster="./img/tanitim-kapak.jpg">
+                <source src="./img/tanitim.mp4" type="video/mp4">
+            </video>
+            <div class="news-text">
+                <ul id="newsList"></ul>
+                <a class="news-btn" id="newsBtn" href="https://play.google.com/store/apps/details?id=com.chesseapp.game" target="_blank" rel="noopener"></a>
+            </div>
+        </div>
+        <div class="news-shots" id="newsShots"></div>
     </div>
 
     <!-- 4 KART -->
@@ -375,7 +415,16 @@
                 <div style="color:#1abc9c;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;" id="courseTitle">📚 Kurslar</div>
                 <ul id="courseList" style="list-style:none;padding:0;margin:0;">
                     <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">✔ 12 kurs program ile birlikte ücretsiz verilir</li>
-                    <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">✔ Tüm kurs içerikleri Türkçedir</li>
+                    <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">✔ Tüm kurs içerikleri Türkçe&amp;İngilizcedir</li>
+                </ul>
+            </div>
+            <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(26,188,156,0.3);">
+                <div style="color:#1abc9c;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;" id="puzTitle">🧩 Seviyeye Göre Sorular</div>
+                <ul id="puzList" style="list-style:none;padding:0;margin:0;">
+                    <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">🧩 Seviyeye göre bulmaca kartı: 900–1000'den 1700–1800'e kadar 9 seviye</li>
+                    <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">🧩 Her seviyede binlerce soru, 50'şerli setler halinde (Set 1, Set 2…)</li>
+                    <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">🧩 Seviyeni seç, setleri sırayla çöz; set bitince sonraki sete geç</li>
+                    <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;">🧩 Doğru hamleyi bul, anında geri bildirim ve yıldız puanı al</li>
                 </ul>
             </div>
             <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(26,188,156,0.3);">
@@ -505,6 +554,20 @@ const translations = {
         langBtn: "EN",
         introTitle: "İnteraktif Satranç Ders Paketi",
         introText: "Bu program, satranç açılışlarını usta partileri üzerinden interaktif bir ortamda öğrenmenizi sağlar. Sadece okumak değil — hamleleri tıklayarak veya sürükleyerek oynayın, quiz sorularını çözün, tahmin modunda tüm diziyi tekrarlayın. Stockfish motoru ile istediğiniz pozisyonu analiz edin veya bilgisayara karşı oynayın.",
+        newsTitle: "✨ Yeni Sürümde",
+        newsItems: [
+            "<b>3D satranç tahtası:</b> farklı taş takımları ve tahta renkleri, tabletlerde",
+            "<b>Mat efekti:</b> mat olan şah devrilir, kazanan şah parlar",
+            "<b>Oyun Kapısı:</b> koşu oyunu, boyama ve yapboz",
+            "<b>Yeni giriş ekranı:</b> her bölüme tek dokunuşla ulaşın"
+        ],
+        newsBtn: "▶ Google Play'den İndir",
+        newsShots: [
+            ["yeni-3d-tr.jpg", "Motorla 3D maç"],
+            ["yeni-giris-tr.jpg", "Yeni giriş ekranı"],
+            ["yeni-oyunkapisi.jpg", "Oyun Kapısı"],
+            ["yeni-kosu-tr.jpg", "Kahraman Koşusu"]
+        ],
         card1Title: "Açılış Teorisi",
         card1Text: "Her açılış için temel hamle sırası, varyantlar ve ara varyantlar. Yorumlu notasyon ile öğren.",
         card2Title: "Usta Oyunları",
@@ -534,7 +597,14 @@ const translations = {
         courseTitle: "📚 Kurslar",
         courseItems: [
             "12 kurs program ile birlikte ücretsiz verilir",
-            "Tüm kurs içerikleri Türkçedir"
+            "Tüm kurs içerikleri Türkçe&amp;İngilizcedir"
+        ],
+        puzTitle: "🧩 Seviyeye Göre Sorular",
+        puzItems: [
+            "Seviyeye göre bulmaca kartı: 900–1000'den 1700–1800'e kadar 9 seviye",
+            "Her seviyede binlerce soru, 50'şerli setler halinde (Set 1, Set 2…)",
+            "Seviyeni seç, setleri sırayla çöz; set bitince sonraki sete geç",
+            "Doğru hamleyi bul, anında geri bildirim ve yıldız puanı al"
         ],
         reportTitle2: "📊 Etkinlik Raporu",
         reportItems2: [
@@ -596,6 +666,20 @@ const translations = {
         langBtn: "TR",
         introTitle: "Interactive Chess Lesson Package",
         introText: "This program lets you learn chess openings through master games in an interactive environment. Not just reading — play moves by clicking or dragging, solve quiz questions, replay the full sequence in Guess Mode. Analyse any position with Stockfish or play against the computer.",
+        newsTitle: "✨ New in This Version",
+        newsItems: [
+            "<b>3D chess board:</b> different piece sets and board colors, on tablets",
+            "<b>Checkmate effect:</b> the mated king topples and the winner glows",
+            "<b>Game Gate:</b> running game, colouring and jigsaw",
+            "<b>New home screen:</b> every section is one tap away"
+        ],
+        newsBtn: "▶ Get It on Google Play",
+        newsShots: [
+            ["yeni-3d-en.jpg", "3D match against the engine"],
+            ["yeni-giris-en.jpg", "New home screen"],
+            ["yeni-oyunkapisi.jpg", "Game Gate"],
+            ["yeni-kosu-en.jpg", "Hero Run"]
+        ],
         card1Title: "Opening Theory",
         card1Text: "Move order, variations and side lines for each opening. Learn with annotated notation.",
         card2Title: "Master Games",
@@ -624,8 +708,15 @@ const translations = {
         ],
         courseTitle: "📚 Courses",
         courseItems: [
-            "12 courses included free with the program. Lang:TR",
-            "All course content is in Turkish"
+            "12 courses included free with the program",
+            "All course content is in Turkish and English"
+        ],
+        puzTitle: "🧩 Questions by Level",
+        puzItems: [
+            "Puzzle cards by rating level: 9 levels from 900–1000 up to 1700–1800",
+            "Thousands of questions per level, in sets of 50 (Set 1, Set 2…)",
+            "Pick your level and work through the sets; move on to the next set when one is done",
+            "Find the right move and get instant feedback with a star rating"
         ],
         reportTitle2: "📊 Activity Report",
         reportItems2: [
@@ -694,6 +785,12 @@ function applyLang() {
     document.getElementById("langBtn").innerText = t.langBtn;
     document.getElementById("introTitle").innerText = t.introTitle;
     document.getElementById("introText").innerText = t.introText;
+    // Yenilikler
+    document.getElementById("newsTitle").innerText = t.newsTitle;
+    document.getElementById("newsList").innerHTML = t.newsItems.map(x => "<li>" + x + "</li>").join("");
+    document.getElementById("newsBtn").innerText = t.newsBtn;
+    document.getElementById("newsShots").innerHTML = t.newsShots.map(x =>
+        '<figure><img src="./img/' + x[0] + '" alt="' + x[1] + '" loading="lazy" onclick="openModal(this.src)"><figcaption>' + x[1] + '</figcaption></figure>').join("");
     document.getElementById("card1Title").innerText = t.card1Title;
     document.getElementById("card1Text").innerText = t.card1Text;
     document.getElementById("card2Title").innerText = t.card2Title;
@@ -712,6 +809,15 @@ function applyLang() {
         li.style.cssText = "padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;";
         li.innerHTML = "✔ " + item;
         courseList.appendChild(li);
+    });
+    document.getElementById("puzTitle").innerText = t.puzTitle;
+    const puzList = document.getElementById("puzList");
+    puzList.innerHTML = "";
+    t.puzItems.forEach(item => {
+        const li = document.createElement("li");
+        li.style.cssText = "padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#c8e0dc;font-size:13px;";
+        li.innerHTML = "🧩 " + item;
+        puzList.appendChild(li);
     });
     document.getElementById("reportTitle2").innerText = t.reportTitle2;
     const reportList2 = document.getElementById("reportList2");
